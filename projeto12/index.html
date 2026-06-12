@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - Eu e Você</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 385px;
+            height: 90vh;
+            max-height: 812px;
+            background: linear-gradient(180deg, #2b362a 0%, #121212 40%);
+            border-radius: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 4px solid #282828;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+        }
+
+        .header h1 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #e0e0e0;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 24px;
+            scrollbar-width: none;
+        }
+
+        .content::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cover-art-container {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        }
+
+        .cover-art-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .track-info-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        .track-titles h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .track-titles p {
+            color: #b3b3b3;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        .progress-container {
+            margin-top: 25px;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            width: 100%;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: #fff;
+            width: 0%;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            border-radius: 50%;
+            position: absolute;
+            right: -5px;
+            top: -3px;
+        }
+
+        .time-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #b3b3b3;
+            margin-top: 10px;
+        }
+
+        .songdna-section {
+            background-color: #1c1c1c;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 25px;
+        }
+
+        .songdna-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .songdna-badge {
+            background-color: #1db954;
+            color: #000;
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .artist-chips {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .artist-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #121212;
+            padding: 6px 14px 6px 6px;
+            border-radius: 50px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .artist-chip img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .artist-chip-info h4 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .artist-chip-info p {
+            font-size: 0.65rem;
+            color: #b3b3b3;
+        }
+
+        .about-artist-section {
+            background-color: #1c1c1c;
+            border-radius: 12px;
+            margin-top: 20px;
+            margin-bottom: 120px; 
+            overflow: hidden;
+        }
+
+        .about-artist-banner {
+            width: 100%;
+            height: 200px;
+            position: relative;
+        }
+
+        .about-artist-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-artist-banner h3 {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .about-artist-content {
+            padding: 20px;
+        }
+
+        .about-artist-content h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .about-artist-content .listeners {
+            font-size: 0.8rem;
+            color: #1db954;
+            font-weight: 500;
+            margin-top: 4px;
+            margin-bottom: 12px;
+        }
+
+        .about-artist-content p {
+            font-size: 0.85rem;
+            color: #b3b3b3;
+            line-height: 1.5;
+        }
+
+        .control-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(0deg, #121212 60%, rgba(18,18,18,0.8) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            border-radius: 0 0 35px 35px;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: #b3b3b3;
+            cursor: pointer;
+            font-size: 1.4rem;
+            transition: 0.2s;
+        }
+
+        .btn-play {
+            background-color: #fff;
+            color: #000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            flex-shrink: 0;
+        }
+
+        /* Alerta discreto caso falte interação */
+        #audio-status {
+            font-size: 0.7rem;
+            color: #ff5555;
+            text-align: center;
+            margin-top: 5px;
+            display: none;
+        }
+
+        @media (max-width: 450px) {
+            body { padding: 0; }
+            .mobile-container { max-width: 100%; height: 100vh; max-height: 100vh; border-radius: 0; border: none; }
+            .control-bar { border-radius: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div class="header">
+            <span style="cursor:pointer">📋</span>
+            <h1>Tocando da sua biblioteca</h1>
+            <span>⚙️</span>
+        </div>
+
+        <div class="content">
+            <div class="cover-art-container">
+                <img src="1000118285.jpeg" alt="Capa - Eu e Você">
+            </div>
+
+            <div class="track-info-container">
+                <div class="track-titles">
+                    <h2>eu e você</h2>
+                    <p>nossa história</p>
+                </div>
+                <div style="font-size:1.8rem; color:#1db954;">💚</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-timeline">
+                    <div class="progress-fill" id="progress-fill">
+                        <div class="progress-dot"></div>
+                    </div>
+                </div>
+                <div class="time-info">
+                    <span id="current-time">0:00</span>
+                    <span id="total-duration">3:42</span>
+                </div>
+                <div id="audio-status">Clique novamente para tocar</div>
+            </div>
+
+            <div class="songdna-section">
+                <div class="songdna-header">
+                    <span>SongDNA</span>
+                    <span class="songdna-badge">Beta</span>
+                </div>
+                <div class="artist-chips">
+                    <div class="artist-chip">
+                        <img src="1000108276.jpeg" alt="Ana Scopin">
+                        <div class="artist-chip-info">
+                            <h4>Ana Scopin</h4>
+                            <p>Artista Principal</p>
+                        </div>
+                    </div>
+                    <div class="artist-chip">
+                        <img src="1000045490.jpeg" alt="Gustavo Celestrino">
+                        <div class="artist-chip-info">
+                            <h4>Gustavo C.</h4>
+                            <p>Artista Principal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-artist-section">
+                <div class="about-artist-banner">
+                    <img src="1000028524.jpeg" alt="Sobre nós - Foto no Espelho">
+                    <h3>Sobre nós</h3>
+                </div>
+                <div class="about-artist-content">
+                    <h2>Ana & Gustavo</h2>
+                    <div class="listeners">3º Dia dos Namorados juntos</div>
+                    <p>nós conhecemos no dia 3 de janeiro de 2024. Ali entendi que tudo mudaria. Desde o nosso primeiro beijo, o amor brotou em nossos corações, criou raízes fortes que nos ajudaram a pasar por todos os momentos juntos. Hoje é o nosso 3 dia dos namorados juntos. E agradeço todos os dias por te ter ao meu lado. 🫀</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-bar">
+            <button class="control-btn">🔀</button>
+            <button class="control-btn" style="font-size: 1.8rem;">⏮</button>
+            <button class="control-btn btn-play" id="play-pause-btn">▶</button>
+            <button class="control-btn" style="font-size: 1.8rem;">⏭</button>
+            <button class="control-btn">🔁</button>
+        </div>
+    </div>
+
+    <!-- Nova URL alternativa global e pública da música Exagerado (Cazuza) -->
+    <audio id="music-player" src="exagerado.mp3" preload="auto"></audio>
+
+    <script>
+        const audio = document.getElementById('music-player');
+        const playBtn = document.getElementById('play-pause-btn');
+        const progressFill = document.getElementById('progress-fill');
+        const currentTimeEl = document.getElementById('current-time');
+        const totalDurationEl = document.getElementById('total-duration');
+        const timeline = document.getElementById('progress-timeline');
+        const statusMsg = document.getElementById('audio-status');
+
+        // Link reserva direto caso o principal falhe
+        //audio.src = "https://archive.org/download/cazuza-exagerado/Cazuza%20-%20Exagerado.mp3";
+
+        let isPlaying = false;
+
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.innerText = "▶";
+                isPlaying = false;
+                statusMsg.style.display = "none";
+            } else {
+                audio.play()
+                .then(() => {
+                    playBtn.innerText = "⏸";
+                    isPlaying = true;
+                    statusMsg.style.display = "none";
+                })
+                .catch(err => {
+                    console.log("Aguardando clique definitivo:", err);
+                    statusMsg.style.display = "block";
+                    // Tenta forçar reprodução direta
+                    audio.play();
+                    playBtn.innerText = "⏸";
+                    isPlaying = true;
+                });
+            }
+        }
+
+        playBtn.addEventListener('click', togglePlay);
+
+        audio.ontimeupdate = () => {
+            if (audio.duration) {
+                const percentage = (audio.currentTime / audio.duration) * 100;
+                progressFill.style.width = `${percentage}%`;
+                currentTimeEl.innerText = formatTime(audio.currentTime);
+                totalDurationEl.innerText = formatTime(audio.duration);
+            }
+        };
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "0:00";
+            const min = Math.floor(seconds / 60);
+            const sec = Math.floor(seconds % 60);
+            return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        timeline.addEventListener('click', (e) => {
+            const timelineWidth = timeline.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            if (duration) {
+                audio.currentTime = (clickX / timelineWidth) * duration;
+            }
+        });
+
+        audio.onended = () => {
+            isPlaying = false;
+            playBtn.innerText = "▶";
+            progressFill.style.width = "0%";
+            currentTimeEl.innerText = "0:00";
+        };
+    </script>
+</body>
+</html>
